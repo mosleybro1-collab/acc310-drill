@@ -173,7 +173,7 @@ details.rev .vi{font-weight:800}
     <button id="m-exam" data-mode="exam" aria-pressed="false"><b>Practice exam</b><span>Timed, no hints until you submit</span></button>
   </div>
   <div class="bar" id="pbar" hidden>
-    <label class="switch" for="calc"><input type="checkbox" id="calc" checked> Include calculator problems</label>
+    <label class="switch" for="calc"><input type="checkbox" id="calc" checked> I have my calculator <span class="hint">(off = scratch-paper problems only)</span></label>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Topic"></div>
   <div class="meta"><span id="progress"></span><span id="tally"></span></div>
@@ -1696,6 +1696,28 @@ P1(23,"Margin of safety","mos","Expected sales $500,000; breakeven sales $375,00
 P1(23,"Operating leverage","dol","Contribution margin $240,000; fixed costs $180,000.","If sales rise 10%, operating income rises by:",["40%","10%","4%","25%","None of these"],["Operating income = 240,000 − 180,000 = 60,000.","DOL = 240,000 ÷ 60,000 = 4.","10% × 4 = 40%."],{1:"Ignored operating leverage.",2:"That's the DOL, not the % change.",3:"Inverted the DOL (60,000 ÷ 240,000)."});
 CS.push([23,"A company with more fixed costs (and lower variable costs) has a higher degree of operating leverage.",["True","False"],0,"True. Profits swing more for each % change in sales, both up and down.","Modeled on post-class quiz T23","dol"]);
 
+/* ===== Exam-level traps on the "easy" Exam 1 topics: contra accounts, current portion of long-term debt, treasury stock, AOCI, returns, missed adjustments ===== */
+const HS="Exam-level · T1 slides 1-2–1-4, TA review T1–2";
+const HP=(t,title,ex,setup,q,o,s,w)=>PROB.push({t,title,calc:0,ex,src:HS,setup,parts:[{q,o,a:0,s,w}]});
+const TRAP_A="Cash $4,000 · Accounts receivable (gross) 9,000 · Allowance for bad debt 600 · Inventory 7,500 · Prepaid rent (next 6 months) 1,200 · Equipment 30,000 · Accumulated depreciation 8,000 · Patent 5,000 · Goodwill 3,000";
+HP(1,"Ostler Co. assets","valuation",TRAP_A,"Total current assets?",["$21,100","$21,700","$19,900","$26,100","None of these"],["Cash 4,000 + net A/R (9,000 − 600) 8,400 + inventory 7,500 + prepaid rent 1,200 = 21,100.","The allowance is a contra-asset: it reduces A/R inside current assets."],{1:"Used gross A/R; subtract the allowance.",2:"Left out prepaid rent. It's a current asset, not an expense.",3:"Added the patent, a long-term intangible."});
+HP(1,"Ostler Co. assets","valuation",TRAP_A,"Total long-term assets?",["$30,000","$38,000","$22,000","$27,000","$46,000"],["PP&E net = 30,000 − 8,000 = 22,000.","Plus patent 5,000 and goodwill 3,000 = 30,000."],{1:"Ignored accumulated depreciation.",2:"Left out the patent and goodwill.",3:"Left out goodwill.",4:"Added accumulated depreciation instead of subtracting it."});
+HP(1,"Ostler Co. liabilities","valuation","Accounts payable $6,000 · Accrued wages 1,500 · Deferred revenue (earned over the next 8 months) 2,400 · 10-year bank loan 50,000, of which 5,000 is due in the next 12 months · Dividends payable 1,000 · Bonds payable (due 2032) 40,000","Total current liabilities?",["$15,900","$10,900","$13,500","$60,900","$14,900"],["6,000 + 1,500 + 2,400 + 5,000 (current portion of long-term debt) + 1,000 = 15,900.","The other 45,000 of the loan and the bonds are long-term."],{1:"Left out the current portion of the loan.",2:"Left out deferred revenue; it's a current liability.",3:"Put the whole loan in current; only the part due within 12 months is current.",4:"Left out dividends payable."});
+HP(1,"Ostler Co. equity","articulation","Common stock $20,000 · APIC 35,000 · Retained earnings 18,000 · Treasury stock 6,000 · Accumulated other comprehensive income (credit balance) 1,500","Total stockholders' equity?",["$68,500","$80,500","$74,500","$67,000","$55,000"],["20,000 + 35,000 + 18,000 − 6,000 + 1,500 = 68,500.","Treasury stock is the cost of repurchased shares, so it reduces equity."],{1:"Added treasury stock instead of subtracting it.",2:"Ignored treasury stock.",3:"Left out AOCI.",4:"That's only contributed capital (CS + APIC)."});
+const IS_TRAP="Sales $200,000 · Sales returns 8,000 · COGS 110,000 · SG&A (excluding depreciation) 40,000 · Depreciation expense 6,000 · Interest expense 4,000 · Income tax expense 7,500 · Dividends declared 10,000";
+HP(2,"Lyman Inc. income statement","costco",IS_TRAP,"Operating income?",["$36,000","$44,000","$42,000","$32,000","$26,000"],["Net sales = 200,000 − 8,000 = 192,000.","192,000 − 110,000 − 40,000 − 6,000 = 36,000.","Interest and taxes come after operating income; dividends never hit the income statement."],{1:"Used gross sales; returns reduce revenue.",2:"Left out depreciation, an operating expense.",3:"Subtracted interest, which is non-operating.",4:"Subtracted dividends."});
+HP(2,"Lyman Inc. income statement","costco",IS_TRAP,"Net income?",["$24,500","$14,500","$32,000","$28,500","$32,500"],["Operating income 36,000 − interest 4,000 = pretax 32,000.","32,000 − 7,500 tax = 24,500."],{1:"Subtracted dividends.",2:"That's pretax income.",3:"Left out interest expense.",4:"Used gross sales (ignored returns)."});
+CS.push(
+[1,"Which of these is reported as a CURRENT liability?",["The part of a 5-year note payable due within the next 12 months","Bonds payable due in 3 years","Treasury stock","Accumulated depreciation","None of these"],0,"Slide 1-4: companies report the current portion of long-term debt, the part due in the next 12 months, as current.","T1 slides 1-4; TA review T1–2","valuation"],
+[1,"The allowance for bad debt is reported as:",["A contra-asset that reduces accounts receivable within current assets","A current liability","An expense on the balance sheet","A long-term asset"],0,"Net A/R = gross A/R − allowance. It's an estimate of what won't be collected, not something owed.","T1 slides 1-2; TA review T1–2","valuation"],
+[1,"Cash received for services the company will perform over the next 6 months is:",["A current liability","Revenue this period","A current asset only","A long-term liability"],0,"Deferred revenue is an obligation to perform; it's current because it'll be earned within a year. (The cash itself is the asset side.)","T1 slides 1-4","deferred"],
+[1,"Treasury stock is reported as:",["A reduction of stockholders' equity","An investment (asset)","An expense","A liability"],0,"It's the cost of shares the company bought back from owners, so it lowers equity.","T1 slides; TA review T1–2","bs_guess"],
+[1,"Accumulated depreciation appears:",["As a contra-asset reducing PP&E in long-term assets","As a current liability","As an expense on the balance sheet","In stockholders' equity"],0,"PP&E, net = PP&E − accumulated depreciation.","T1 slides 1-3; TA review T1–2","valuation"],
+[4,"A company forgot to record $3,000 of salaries employees earned in December (paid in January). Effect on December statements?",["Net income overstated; liabilities understated","Net income understated; liabilities overstated","Assets overstated; net income overstated","No effect until January"],0,"The missing entry is D Salaries Expense / C Salaries Payable. Without it, expenses are too low (NI too high) and the payable is missing.","T4 slides 4-3","accrual"],
+[4,"A company forgot to record that $2,000 of prepaid insurance was used up this year. Effect?",["Assets overstated; net income overstated","Assets understated; net income understated","Liabilities overstated; net income understated","Assets overstated; net income understated"],0,"The missing entry is D Insurance Expense / C Prepaid Insurance. Without it, the asset is too high and expenses too low.","T4 slides 4-2","prepaid"],
+[4,"A company forgot to record that it earned $5,000 of deferred revenue this year. Effect?",["Liabilities overstated; net income understated","Liabilities understated; net income overstated","Assets overstated; net income overstated","Assets understated; liabilities understated"],0,"The missing entry is D Deferred Revenue / C Revenue. Without it, the liability is too high and revenue too low.","T4 slides 4-2","deferred"],
+[7,"In a period of RISING prices, which method gives the HIGHEST ending inventory and net income?",["FIFO","LIFO","Weighted average","They're all the same"],0,"FIFO sends the older, cheaper costs to COGS, so COGS is lowest and the newer, higher costs stay in inventory.","T7 slides 7-2","fifo_lifo"]);
+
 /* ---------- example lookup for the older question rows (which don't carry an example key) ---------- */
 const EX_RULES=[
 [/lease/i,"tvm_lease"],[/deferred|retire|step 1|step 2|first payment/i,"tvm_deferred"],[/compound|quarter|N =|I =|END mode|BEGIN|calculator/i,"tvm_steps"],[/discount rate|higher rate|longer time|PV:|present value/i,"tvm_rate"],
@@ -1766,7 +1788,7 @@ function chips(){
 function paintToggles(){
   document.querySelectorAll(".modes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));
   document.querySelectorAll(".exams button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.exam===exam));
-  $("#pbar").hidden=mode!=="problems";
+  $("#pbar").hidden=mode==="concepts";
   $("#chips").hidden=mode==="exam";$(".meta").hidden=mode==="exam";
   $("#sub").textContent=EXAMS[exam].sub;
 }
@@ -1902,7 +1924,7 @@ function spread(items,n,byTitle){
   return out;
 }
 function makeExam(n){
-  const all=BANK.filter(inExam);
+  const all=BANK.filter(b=>inExam(b)&&(useCalc||!b.calc));
   const P=all.filter(b=>b.k==="p"),J=all.filter(b=>b.k==="j"),C=all.filter(b=>b.k==="q"||b.k==="v");
   const np=Math.round(n*.6),nj=Math.round(n*.2),nc=n-np-nj;
   const items=shuffle([...spread(P,np,true),...spread(J,nj),...spread(C,nc)]);
@@ -1913,11 +1935,11 @@ function stopTimer(){if(timer){clearInterval(timer);timer=null}}
 function tick(){const e=$("#etimer");if(e&&X)e.textContent=fmtT(Date.now()-X.start)}
 function examIntro(){
   chips();
-  const E=EXAMS[exam],cnt=BANK.filter(inExam).filter(b=>b.k==="p").length;
+  const E=EXAMS[exam],cnt=BANK.filter(inExam).filter(b=>b.k==="p"&&(useCalc||!b.calc)).length;
   const len=store.get("elen",25);
   $("#card").innerHTML=`<div class="intro"><p class="tag">${esc(E.label)} · ${esc(E.sub)}</p><h2 class="big">Practice exam</h2>
   <p>Set up like the real one: all multiple choice, mostly worked problems with choices A–G where the wrong answers are numbers you'd get from common mistakes, plus journal entries and concept questions. Topics are mixed.</p>
-  <ul class="rules"><li>No feedback until you submit. You can go back and change answers.</li><li>A clock shows elapsed time. The real exam is at the Testing Center; bring your calculator and scratch paper.</li><li>Afterward you get your score, a topic breakdown and a full explanation for every miss. Misses are saved to your Missed list for the drills.</li></ul>
+  <ul class="rules"><li>No feedback until you submit. You can go back and change answers.</li><li>${useCalc?"Calculator problems are included.":"No-calculator version: only problems you can do on scratch paper."} A clock shows elapsed time. The real exam is at the Testing Center; bring your calculator and scratch paper.</li><li>Afterward you get your score, a topic breakdown and a full explanation for every miss. Misses are saved to your Missed list for the drills.</li></ul>
   <p class="hint">Length</p><div class="seg" id="elen">${[15,25,40].map(v=>`<button data-n="${v}" aria-pressed="${v===len}">${v} questions</button>`).join("")}</div>
   <div class="actions"><button class="btn" id="begin">Start practice exam</button></div>
   <p class="hint">${cnt} problem questions available for ${esc(E.label)}, so every practice exam is different.</p></div>`;
@@ -1959,7 +1981,7 @@ document.querySelector(".modes").onclick=e=>{const b=e.target.closest("button");
 document.querySelector(".exams").onclick=e=>{const b=e.target.closest("button");if(b)setExam(b.dataset.exam)};
 $("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;topic=b.dataset.t;start()};
 $("#calc").checked=useCalc;
-$("#calc").onchange=e=>{useCalc=e.target.checked;store.set("calc",useCalc);start()};
+$("#calc").onchange=e=>{useCalc=e.target.checked;store.set("calc",useCalc);if(mode==="exam"){stopTimer();X=null;examIntro()}else start()};
 paintToggles();mode==="exam"?examIntro():start();
 
 </script>
